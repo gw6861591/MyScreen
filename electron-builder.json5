@@ -4,6 +4,10 @@
   "appId": "com.gw6861591.myscreen",
   "asar": true,
   "productName": "MyScreen",
+  // Electron names the userData folder after the PACKAGED package.json, which electron-builder
+  // does not give a productName. Without this a MyScreen install shares OpenScreen's projects,
+  // settings and single-instance lock.
+  "extraMetadata": { "productName": "MyScreen" },
   // There is deliberately no `electronVersion` here. electron-builder needs an EXACT
   // version because it downloads the binaries for one release, and it takes that from
   // package.json's `electron` devDependency, which is pinned without a caret for this

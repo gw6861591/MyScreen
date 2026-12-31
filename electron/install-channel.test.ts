@@ -92,7 +92,7 @@ describe("ownsItsUpdates", () => {
 	});
 
 	it("refuses self-update wherever a package manager owns it", () => {
-		for (const channel of ["store", "flatpak", "snap", "nix", "dev", "unknown"] as const) {
+		for (const channel of ["store", "flatpak", "snap", "nix", "fork", "dev", "unknown"] as const) {
 			expect(ownsItsUpdates(channel)).toBe(false);
 		}
 	});
@@ -100,7 +100,7 @@ describe("ownsItsUpdates", () => {
 
 describe("platformOwnsUpdates", () => {
 	it("is true exactly where a package manager keeps the app current", () => {
-		for (const channel of ["store", "flatpak", "snap", "nix"] as const) {
+		for (const channel of ["store", "flatpak", "snap", "nix", "fork"] as const) {
 			expect(platformOwnsUpdates(channel)).toBe(true);
 		}
 	});
@@ -127,6 +127,7 @@ describe("platformOwnsUpdates", () => {
 			"flatpak",
 			"snap",
 			"nix",
+			"fork",
 			"dev",
 			"unknown",
 		] as const;
@@ -140,7 +141,7 @@ describe("platformOwnsUpdates", () => {
 // that enforce them — the app menu, the Help menu, the tray, the HUD and the IPC handler — are
 // built in main.ts, which has no test file: this is the only place the matrix is checked.
 describe("offersUpdateCheck", () => {
-	const PACKAGE_MANAGED = ["store", "flatpak", "snap", "nix"] as const;
+	const PACKAGE_MANAGED = ["store", "flatpak", "snap", "nix", "fork"] as const;
 	const SELF_MANAGED = [
 		"nsis",
 		"dmg",

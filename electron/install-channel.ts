@@ -26,6 +26,9 @@ export type InstallChannel =
 	| "flatpak"
 	| "snap"
 	| "nix"
+	/** A packaged MyScreen build. The update feed is OpenScreen's, so following it would replace
+	 *  this app with the official one: updates are installed by hand from the fork's releases. */
+	| "fork"
 	/** Unpacked `npm run dev`, or a build we cannot classify. */
 	| "dev"
 	| "unknown";
@@ -66,6 +69,7 @@ const PLATFORM_OWNED: ReadonlySet<InstallChannel> = new Set<InstallChannel>([
 	"flatpak",
 	"snap",
 	"nix",
+	"fork",
 ]);
 
 /** Pure decision table. Order matters: the platform-owned markers are checked FIRST because
@@ -134,7 +138,8 @@ export function offersUpdateCheck(
 let cachedChannel: InstallChannel | null = null;
 
 export function getInstallChannel(): InstallChannel {
-	if (cachedChannel === null) cachedChannel = classifyInstall(probeInstall());
+	if (cachedChannel === null)
+		cachedChannel = app.isPackaged ? "fork" : classifyInstall(probeInstall());
 	return cachedChannel;
 }
 

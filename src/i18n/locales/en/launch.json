@@ -9,7 +9,7 @@
 	"tooltips": {
 		"hideHUD": "Hide recording bar",
 		"hideHUDTip": "Hide the recording bar. Show it again from the tray icon.",
-		"closeApp": "Quit OpenScreen",
+		"closeApp": "Quit MyScreen",
 		"restartRecording": "Delete this recording and start a new one",
 		"cancelRecording": "Stop and delete this recording",
 		"pauseRecording": "Pause recording",

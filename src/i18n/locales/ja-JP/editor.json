@@ -297,7 +297,7 @@
 			"disclaimer": "動画の文字起こしは、選択したプロバイダーに送信されます。接続するまでは何も共有されません。"
 		},
 		"authorUser": "あなた",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "MyScreen",
 		"rewindToMessage": "このメッセージまで巻き戻す",
 		"rewindTip": "このメッセージまで巻き戻します。以降の変更は取り消されます。",
 		"copyMessage": "メッセージをコピー",

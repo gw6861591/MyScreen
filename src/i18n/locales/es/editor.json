@@ -297,7 +297,7 @@
 			"disclaimer": "La transcripción de tu vídeo se enviará al proveedor que elijas. No se comparte nada hasta que conectes uno."
 		},
 		"authorUser": "Tú",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "MyScreen",
 		"rewindToMessage": "Rebobinar a este mensaje",
 		"rewindTip": "Rebobinar a este mensaje. Los cambios posteriores se deshacen.",
 		"copyMessage": "Copiar mensaje",

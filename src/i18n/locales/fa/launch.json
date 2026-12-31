@@ -9,7 +9,7 @@
 	"tooltips": {
 		"hideHUD": "پنهان کردن نوار ضبط",
 		"hideHUDTip": "نوار ضبط را پنهان کنید. برای نمایش دوباره، از آیکون برنامه در ناحیهٔ اعلان‌ها استفاده کنید.",
-		"closeApp": "خروج از OpenScreen",
+		"closeApp": "خروج از MyScreen",
 		"restartRecording": "این ضبط را حذف کنید و دوباره شروع کنید",
 		"cancelRecording": "این ضبط را متوقف و حذف کنید",
 		"pauseRecording": "مکث ضبط",

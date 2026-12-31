@@ -297,7 +297,7 @@
 			"disclaimer": "你影片的轉錄文字會送到你選擇的提供者。在你連接之前不會分享任何內容。"
 		},
 		"authorUser": "你",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "MyScreen",
 		"rewindToMessage": "倒轉至此訊息",
 		"rewindTip": "倒轉至此訊息。之後的變更會被復原。",
 		"copyMessage": "複製訊息",

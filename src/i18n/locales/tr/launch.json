@@ -9,7 +9,7 @@
 	"tooltips": {
 		"hideHUD": "Kayıt çubuğunu gizle",
 		"hideHUDTip": "Kayıt çubuğunu gizle. Menü çubuğundaki ya da bildirim alanındaki simgeden yeniden açabilirsiniz.",
-		"closeApp": "OpenScreen'den çık",
+		"closeApp": "MyScreen'den çık",
 		"restartRecording": "Bu kaydı sil ve yeniden başla",
 		"cancelRecording": "Bu kaydı durdur ve sil",
 		"pauseRecording": "Kaydı duraklat",

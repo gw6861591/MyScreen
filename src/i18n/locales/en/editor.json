@@ -297,7 +297,7 @@
 			"disclaimer": "Your video's transcript will be sent to the provider you choose. Nothing is shared until you connect one."
 		},
 		"authorUser": "You",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "MyScreen",
 		"rewindToMessage": "Rewind to this message",
 		"rewindTip": "Rewind to this message. Later changes are undone.",
 		"copyMessage": "Copy message",

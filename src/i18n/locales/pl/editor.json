@@ -297,7 +297,7 @@
 			"disclaimer": "Transkrypcja Twojego wideo zostanie wysłana do wybranego dostawcy. Dane nie będą udostępniane, dopóki żaden dostawca nie zostanie połączony."
 		},
 		"authorUser": "Ty",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "MyScreen",
 		"rewindToMessage": "Cofnij do tej wiadomości",
 		"rewindTip": "Cofnij do tej wiadomości. Późniejsze zmiany zostaną cofnięte.",
 		"copyMessage": "Kopiuj wiadomość",

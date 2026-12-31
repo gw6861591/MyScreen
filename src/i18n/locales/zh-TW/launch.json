@@ -9,7 +9,7 @@
 	"tooltips": {
 		"hideHUD": "隱藏錄製欄",
 		"hideHUDTip": "隱藏錄製欄，可從系統匣圖示重新顯示",
-		"closeApp": "結束 OpenScreen",
+		"closeApp": "結束 MyScreen",
 		"restartRecording": "刪除本次錄製並重新開始",
 		"cancelRecording": "停止錄製並刪除本次錄製內容",
 		"pauseRecording": "暫停錄製",

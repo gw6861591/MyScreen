@@ -297,7 +297,7 @@
 			"disclaimer": "سيُرسَل نصّ فيديوك إلى المزوّد الذي تختاره. لا يُشارَك شيء قبل أن تربط مزوّداً."
 		},
 		"authorUser": "أنت",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "MyScreen",
 		"rewindToMessage": "إعادة الضبط إلى هذه الرسالة",
 		"rewindTip": "إعادة الضبط إلى هذه الرسالة. يتم التراجع عن التغييرات اللاحقة.",
 		"copyMessage": "نسخ الرسالة",

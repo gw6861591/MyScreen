@@ -297,7 +297,7 @@
 			"disclaimer": "你视频的转录文本将发送到你选择的提供方。在你连接之前不会共享任何内容。"
 		},
 		"authorUser": "你",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "MyScreen",
 		"rewindToMessage": "回退到此消息",
 		"rewindTip": "回退到这条消息，并撤销之后的更改",
 		"copyMessage": "复制消息",

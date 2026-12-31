@@ -9,7 +9,7 @@
 	"tooltips": {
 		"hideHUD": "Opnamebalk verbergen",
 		"hideHUDTip": "Verberg de opnamebalk. Toon hem opnieuw via het tray-pictogram.",
-		"closeApp": "OpenScreen afsluiten",
+		"closeApp": "MyScreen afsluiten",
 		"restartRecording": "Deze opname verwijderen en een nieuwe starten",
 		"cancelRecording": "Deze opname stoppen en verwijderen",
 		"pauseRecording": "Opname pauzeren",

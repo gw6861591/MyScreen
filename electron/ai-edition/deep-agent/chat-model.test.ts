@@ -40,6 +40,21 @@ describe("createOpenScreenChatModel — provider aliases", () => {
 	});
 });
 
+describe("createOpenScreenChatModel — DeepSeek", () => {
+	it("defaults to the DeepSeek base URL and pins thinking off", async () => {
+		const model = await createOpenScreenChatModel({
+			provider: "deepseek",
+			model: "deepseek-flash",
+			apiKey: "sk-test",
+		});
+		expect(model.constructor.name).toBe("ChatOpenAI");
+		expect(clientConfig(model).baseURL).toBe("https://api.deepseek.com");
+		expect((model as unknown as { modelKwargs?: unknown }).modelKwargs).toEqual({
+			thinking: { type: "disabled" },
+		});
+	});
+});
+
 describe("createOpenScreenChatModel — Anthropic-wire output budget", () => {
 	// Regression for #181: ChatAnthropic's default maxTokens table only knows
 	// Claude slugs (16k); anything else — MiniMax-M3 included — falls back to

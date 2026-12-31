@@ -411,20 +411,30 @@ export async function createOpenScreenChatModel(
 		});
 	}
 
-	// Default: OpenAI-compatible path (openai, google, openrouter, openai-compatible).
+	// Default: OpenAI-compatible path (openai, google, openrouter, deepseek, openai-compatible).
 	const baseURL =
 		config.provider === "openrouter"
 			? config.baseUrl || "https://openrouter.ai/api/v1"
 			: config.provider === "google"
 				? config.baseUrl || "https://generativelanguage.googleapis.com/v1beta/openai"
-				: config.baseUrl;
+				: config.provider === "deepseek"
+					? config.baseUrl || "https://api.deepseek.com"
+					: config.baseUrl;
 	const apiKey = resolveOpenAIChatApiKey(config.provider, config.apiKey);
+	// ponytail: DeepSeek V4 thinks by default, and in thinking mode any request
+	// with tools must replay every earlier `reasoning_content` or it 400s.
+	// ChatOpenAI never sends that field back, so the agent loop would break on
+	// its second turn — turn thinking off explicitly.
+	const modelKwargs =
+		config.provider === "deepseek"
+			? { ...reasoningOptions.modelKwargs, thinking: { type: "disabled" } }
+			: reasoningOptions.modelKwargs;
 	return new ChatOpenAI({
 		...(apiKey ? { apiKey } : {}),
 		model: config.model,
 		...(reasoningOptions.reasoning ? { reasoning: reasoningOptions.reasoning } : {}),
 		...(reasoningOptions.useResponsesApi ? { useResponsesApi: true } : {}),
-		...(reasoningOptions.modelKwargs ? { modelKwargs: reasoningOptions.modelKwargs } : {}),
+		...(modelKwargs ? { modelKwargs } : {}),
 		...(config.maxRetries !== undefined ? { maxRetries: config.maxRetries } : {}),
 		// ponytail: Gemini's OpenAI-compat path can't stream + tool-call at once
 		// — disable streaming so the ChatOpenAI compat layer buffers and returns

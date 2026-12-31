@@ -459,7 +459,11 @@ export class AiEditionService {
 			if (providerId === "minimax" || providerId === "minimax-token-plan") {
 				return { models: await probeMiniMaxModels(cred.value, baseUrl) };
 			}
-			if (providerId === "openai" || providerId === "openai-compatible") {
+			if (
+				providerId === "openai" ||
+				providerId === "deepseek" ||
+				providerId === "openai-compatible"
+			) {
 				if (!baseUrl) return { models: [], error: "Missing base URL" };
 				return { models: await listOpenAiCompatibleModels(baseUrl, cred.value) };
 			}

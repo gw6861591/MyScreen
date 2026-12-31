@@ -38,6 +38,7 @@ Each `ProviderDefinition` carries a stable id and label, default model, `authKin
 | `google` | Gemini API | `gemini-3-flash-preview` | Google's OpenAI-compatible endpoint (`/v1beta/openai`) |
 | `mistral` | Mistral API | `mistral-large-latest` | First-party Mistral (`ChatMistralAI`) |
 | `openrouter` | OpenRouter API | `anthropic/claude-3.5-sonnet` | OpenAI-compatible |
+| `deepseek` | DeepSeek API | `deepseek-flash` | OpenAI-compatible at `https://api.deepseek.com`, thinking pinned off |
 | `minimax` | MiniMax API | `MiniMax-M3` | Anthropic-shaped, via `ChatAnthropic` at `https://api.minimax.io/anthropic` |
 | `minimax-token-plan` | MiniMax Token Plan | `MiniMax-M3` | Same as `minimax`, different env key |
 | `openai-compatible` | OpenAI Compatible | *(user-supplied)* | OpenAI-compatible at a required custom base URL |
@@ -78,7 +79,8 @@ Renderer snapshots expose connection summaries, never raw credential values.
 - `minimax` / `minimax-token-plan` → `ChatAnthropic` with `anthropicApiUrl` pointed at the MiniMax base and an explicit `maxTokens` (`ANTHROPIC_API_MAX_OUTPUT_TOKENS`, 16384). ChatAnthropic's default-output table only knows Claude slugs (16k) and falls back to 4096 for anything else — with adaptive thinking on, a cold-start MiniMax turn could spend that entire budget on reasoning and truncate before any text block (the "first call returns empty" bug, #181).
 - `anthropic` → `ChatAnthropic`, plus `thinking` / `outputConfig` when reasoning is on. Known `claude-*` slugs keep LangChain's per-model `maxTokens` default (overriding it would exceed legacy limits like claude-3-haiku's 4096); non-Claude model names — a self-hosted Anthropic-compatible endpoint behind `baseUrl` — get the same 16384 floor as MiniMax.
 - `mistral` → `ChatMistralAI`.
-- everything else (`openai`, `google`, `openrouter`, `openai-compatible`) → `ChatOpenAI`, with the base URL defaulted per provider and `disableStreaming` set for Gemini 3, whose OpenAI-compat path cannot stream and tool-call at the same time.
+- everything else (`openai`, `google`, `openrouter`, `deepseek`, `openai-compatible`) → `ChatOpenAI`, with the base URL defaulted per provider and `disableStreaming` set for Gemini 3, whose OpenAI-compat path cannot stream and tool-call at the same time.
+- `deepseek` additionally sends `thinking: {type: "disabled"}`. DeepSeek V4 thinks by default, and in thinking mode every request carrying `tools` must replay all earlier `reasoning_content` or the API returns 400; `ChatOpenAI` does not send that field back, so the agent's second turn would fail.
 
 The `maxTokens` floor is Anthropic-wire-only by design: the OpenAI-shaped transports send no `max_tokens` by default (the provider's own limit applies), so there is no 4096 fallback to fix — and adding a cap would truncate outputs that are uncapped today.
 
@@ -116,7 +118,7 @@ Claude.ai (Pro/Max) and ChatGPT sign-ins are not providers here and are not mean
 | `google` | `GET /v1beta/openai/models`, filtered to `gemini-*` |
 | `mistral` | `GET /v1/models` |
 | `openrouter` | `GET /api/v1/models` (unauthenticated) |
-| `openai`, `openai-compatible` | `GET {baseUrl}/models` — errors with "Missing base URL" if unset |
+| `openai`, `deepseek`, `openai-compatible` | `GET {baseUrl}/models` — errors with "Missing base URL" if unset |
 | `minimax`, `minimax-token-plan` | No list endpoint exists: probes nine known slugs with a `max_tokens: 1` completion and keeps the ones that answer |
 
 Everything returns `{models, error?}` rather than throwing, so the settings UI can show a reason instead of an empty list. When every MiniMax probe fails, the first failure's status is surfaced in the message.

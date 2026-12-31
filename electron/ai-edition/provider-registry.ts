@@ -89,6 +89,19 @@ export const PROVIDER_DEFINITIONS: ProviderDefinition[] = [
 		envKeys: ["OPENROUTER_LLM_API_KEY", "OPENROUTER_API_KEY"],
 		setupHint: "Use OPENROUTER_API_KEY or paste an OpenRouter API key.",
 	},
+	{
+		id: "deepseek",
+		label: "DeepSeek API",
+		defaultModel: "deepseek-flash",
+		authKind: "api-key",
+		// DeepSeek's thinking mode makes every later tool-calling request carry
+		// the earlier `reasoning_content` back, or the API answers 400 —
+		// ChatOpenAI drops that field, so chat-model.ts pins thinking off.
+		supportsReasoningEffort: false,
+		baseUrl: "https://api.deepseek.com",
+		envKeys: ["DEEPSEEK_LLM_API_KEY", "DEEPSEEK_API_KEY"],
+		setupHint: "Use DEEPSEEK_API_KEY or paste a DeepSeek API key.",
+	},
 	// REMOVED for 1.8.0: "openai-oauth" (ChatGPT) and "copilot-proxy" (GitHub
 	// Copilot). Both reached a user's subscription by presenting GitHub's and
 	// OpenAI's own client IDs and editor User-Agents against endpoints reserved
